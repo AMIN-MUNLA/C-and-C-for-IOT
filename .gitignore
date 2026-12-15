@@ -1,0 +1,8 @@
+# Build output
+*.o
+verktygslada
+verktygslada.exe
+
+# Editor and OS files
+.idea/
+.DS_Store
