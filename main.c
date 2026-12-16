@@ -10,6 +10,7 @@ static void skriv_meny(void) {
     printf("5. FizzBuzz for ett intervall\n");
     printf("6. Enkel rakning (+, -, *, /)\n");
     printf("8. Storst rektangel i en lista\n");
+    printf("10. Rakna primtal i en lista\n");
     printf("11. FizzBuzz-sammanfattning\n");
     printf("0. Avsluta\n");
     printf("Val: ");
@@ -91,6 +92,28 @@ int main(void) {
                 storsta_area, index + 1);
             break;
         }
+
+            case 10: {
+                int tal[20];
+                int antal;
+
+                printf("Hur manga tal vill du kontrollera (max 20)? ");
+                if (scanf("%d", &antal) != 1) {
+                    return 0;
+                }
+                if (antal < 0 || antal > 20) {
+                    printf("Ange ett antal mellan 0 och 20.\n");
+                    break;
+                }
+                for (int i = 0; i < antal; i++) {
+                    printf("Tal %d: ", i + 1);
+                    if (scanf("%d", &tal[i]) != 1) {
+                        return 0;
+                    }
+                }
+                printf("Antal primtal: %d\n", raknar_primtal_i_array(tal, antal));
+                break;
+            }
 
             case 11: {
                 int fran, till;
