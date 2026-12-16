@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include "verktyg.h"
 
@@ -10,6 +11,7 @@ static void skriv_meny(void) {
     printf("5. FizzBuzz for ett intervall\n");
     printf("6. Enkel rakning (+, -, *, /)\n");
     printf("8. Storst rektangel i en lista\n");
+    printf("9. Flera multiplikationstabeller\n");
     printf("10. Rakna primtal i en lista\n");
     printf("11. FizzBuzz-sammanfattning\n");
     printf("0. Avsluta\n");
@@ -32,6 +34,7 @@ int main(void) {
                        celsius, celsius_till_fahrenheit(celsius));
                 break;
             }
+
             case 2: {
                 double bredd, hojd;
                 printf("Ange bredd och hojd: ");
@@ -39,6 +42,7 @@ int main(void) {
                 printf("Arean ar %.2f\n", rektangelarea(bredd, hojd));
                 break;
             }
+
             case 3: {
                 int tal;
                 printf("Ange ett tal: ");
@@ -46,6 +50,7 @@ int main(void) {
                 skriv_multiplikationstabell(tal);
                 break;
             }
+
             case 4: {
                 int tal;
                 printf("Ange ett heltal: ");
@@ -57,6 +62,7 @@ int main(void) {
                 }
                 break;
             }
+
             case 5: {
                 int fran, till;
                 printf("Ange start och slut (t.ex. 1 20): ");
@@ -64,6 +70,7 @@ int main(void) {
                 skriv_fizzbuzz(fran, till);
                 break;
             }
+
             case 6: {
                 double a, b;
                 char operatortecken;
@@ -74,24 +81,42 @@ int main(void) {
             }
 
             case 8: {
-            double bredder[20], hojder[20];
-            int antal;
-            double storsta_area;
-            int index;
+                double bredder[20], hojder[20];
+                int antal;
+                double storsta_area;
+                int index;
 
-            printf("Hur manga rektanglar vill du jamfora (max 20)? ");
-            scanf("%d", &antal);
-            for (int i = 0; i < antal; i++) {
-                printf("Rektangel %d, bredd och hojd: ", i + 1);
-                scanf("%lf %lf", &bredder[i], &hojder[i]);
+                printf("Hur manga rektanglar vill du jamfora (max 20)? ");
+                scanf("%d", &antal);
+
+                for (int i = 0; i < antal; i++) {
+                    printf("Rektangel %d, bredd och hojd: ", i + 1);
+                    scanf("%lf %lf", &bredder[i], &hojder[i]);
+                }
+
+                storst_rektangel(bredder, hojder, antal,
+                                 &storsta_area, &index);
+
+                printf("Storst area ar %.2f, rektangel nummer %d\n",
+                       storsta_area, index + 1);
+                break;
             }
 
-            storst_rektangel(bredder, hojder, antal, &storsta_area, &index);
+            case 9: {
+                int tal[20];
+                int antal;
 
-            printf("Storst area ar %.2f, rektangel nummer %d\n",
-                storsta_area, index + 1);
-            break;
-        }
+                printf("Hur manga tabeller vill du skriva ut (max 20)? ");
+                scanf("%d", &antal);
+
+                for (int i = 0; i < antal; i++) {
+                    printf("Tal %d: ", i + 1);
+                    scanf("%d", &tal[i]);
+                }
+
+                skriv_flera_tabeller(tal, antal);
+                break;
+            }
 
             case 10: {
                 int tal[20];
@@ -101,17 +126,21 @@ int main(void) {
                 if (scanf("%d", &antal) != 1) {
                     return 0;
                 }
+
                 if (antal < 0 || antal > 20) {
                     printf("Ange ett antal mellan 0 och 20.\n");
                     break;
                 }
+
                 for (int i = 0; i < antal; i++) {
                     printf("Tal %d: ", i + 1);
                     if (scanf("%d", &tal[i]) != 1) {
                         return 0;
                     }
                 }
-                printf("Antal primtal: %d\n", raknar_primtal_i_array(tal, antal));
+
+                printf("Antal primtal: %d\n",
+                       raknar_primtal_i_array(tal, antal));
                 break;
             }
 
@@ -130,9 +159,11 @@ int main(void) {
             case 0:
                 printf("Avslutar.\n");
                 break;
+
             default:
                 printf("Ogiltigt val, forsok igen.\n");
         }
+
     } while (val != 0);
 
     return 0;
