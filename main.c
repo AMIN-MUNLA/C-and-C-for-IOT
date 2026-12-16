@@ -10,6 +10,7 @@ static void skriv_meny(void) {
     printf("5. FizzBuzz for ett intervall\n");
     printf("6. Enkel rakning (+, -, *, /)\n");
     printf("8. Storst rektangel i en lista\n");
+    printf("11. FizzBuzz-sammanfattning\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -90,6 +91,18 @@ int main(void) {
                 storsta_area, index + 1);
             break;
         }
+
+            case 11: {
+                int fran, till;
+                char sammanfattning[100];
+
+                printf("Ange start och slut (t.ex. 1 20): ");
+                scanf("%d %d", &fran, &till);
+
+                fizzbuzz_sammanfattning(fran, till, sammanfattning);
+                printf("%s\n", sammanfattning);
+                break;
+            }
 
             case 0:
                 printf("Avslutar.\n");
