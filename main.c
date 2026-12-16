@@ -9,9 +9,11 @@ static void skriv_meny(void) {
     printf("4. Kontrollera om ett tal ar ett primtal\n");
     printf("5. FizzBuzz for ett intervall\n");
     printf("6. Enkel rakning (+, -, *, /)\n");
+    printf("7. Konvertera flera temperaturer (Celsius -> Fahrenheit)\n");
     printf("8. Storst rektangel i en lista\n");
     printf("10. Rakna primtal i en lista\n");
     printf("11. FizzBuzz-sammanfattning\n");
+    printf("12. Byt plats pa tva tal\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -73,6 +75,36 @@ int main(void) {
                 break;
             }
 
+            case 7: {
+                double matningar[20];
+                int antal;
+
+                printf("Hur manga matningar vill du mata in (max 20)? ");
+                if (scanf("%d", &antal) != 1) {
+                    return 1;
+                }
+
+                // Check the count before using it as an array limit.
+                if (antal < 1 || antal > 20) {
+                    printf("Ange ett antal mellan 1 och 20.\n");
+                    break;
+                }
+
+                for (int i = 0; i < antal; i++) {
+                    printf("Matning %d (Celsius): ", i + 1);
+                    if (scanf("%lf", &matningar[i]) != 1) {
+                        return 1;
+                    }
+                }
+
+                konvertera_serie(matningar, antal);
+                printf("I Fahrenheit: ");
+                for (int i = 0; i < antal; i++) {
+                    printf("%.2f ", matningar[i]);
+                }
+                printf("\n");
+                break;
+            }
             case 8: {
             double bredder[20], hojder[20];
             int antal;
@@ -127,6 +159,19 @@ int main(void) {
                 break;
             }
 
+            case 12: {
+                double a, b;
+
+                printf("Ange tva tal, t.ex. \"3 7\": ");
+                if (scanf("%lf %lf", &a, &b) != 2) {
+                    return 1;
+                }
+
+                printf("Fore: a = %.2f, b = %.2f\n", a, b);
+                byt_plats(&a, &b);
+                printf("Efter: a = %.2f, b = %.2f\n", a, b);
+                break;
+            }
             case 0:
                 printf("Avslutar.\n");
                 break;
