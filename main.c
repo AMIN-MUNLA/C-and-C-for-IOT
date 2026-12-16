@@ -107,11 +107,22 @@ int main(void) {
                 int antal;
 
                 printf("Hur manga tabeller vill du skriva ut (max 20)? ");
-                scanf("%d", &antal);
+
+                if (scanf("%d", &antal) != 1) {
+                    return 0;
+                }
+
+                if (antal < 1 || antal > 20) {
+                    printf("Ange ett antal mellan 1 och 20.\n");
+                    break;
+                }
 
                 for (int i = 0; i < antal; i++) {
                     printf("Tal %d: ", i + 1);
-                    scanf("%d", &tal[i]);
+
+                    if (scanf("%d", &tal[i]) != 1) {
+                        return 0;
+                    }
                 }
 
                 skriv_flera_tabeller(tal, antal);
