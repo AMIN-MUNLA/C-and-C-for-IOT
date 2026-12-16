@@ -11,7 +11,7 @@ void storst_rektangel(double bredder[], double hojder[], int antal, double *stor
 void fizzbuzz_sammanfattning(int fran, int till, char *sammanfattning);
 
 int raknar_primtal_i_array(int tal[], int antal);
-
+void skriv_flera_tabeller(int tal[], int antal);
 void konvertera_serie(double *matningar, int antal);
 void byt_plats(double *a, double *b);
 
