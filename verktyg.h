@@ -10,4 +10,7 @@ double berakna(double a, double b, char operatortecken);
 void storst_rektangel(double bredder[], double hojder[], int antal, double *storsta_area_ut, int *index_ut);
 void fizzbuzz_sammanfattning(int fran, int till, char *sammanfattning);
 
+void konvertera_serie(double *matningar, int antal);
+void byt_plats(double *a, double *b);
+
 #endif
