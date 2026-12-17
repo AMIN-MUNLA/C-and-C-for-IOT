@@ -16,6 +16,7 @@ static void skriv_meny(void) {
     printf("10. Rakna primtal i en lista\n");
     printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
+    printf("16. Statistik for matloggen (min/max/medel)\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -213,6 +214,12 @@ int main(void) {
                 printf("Fore: a = %.2f, b = %.2f\n", a, b);
                 byt_plats(&a, &b);
                 printf("Efter: a = %.2f, b = %.2f\n", a, b);
+                break;
+            }
+            case 16: {
+                double min, max, medel;
+                berakna_loggstatistik(matlogg, matlogg_antal, &min, &max, &medel);
+                printf("Min: %.2f, Max: %.2f, Medel: %.2f\n", min, max, medel);
                 break;
             }
             case 0:
