@@ -17,6 +17,7 @@ static void skriv_meny(void) {
     printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
     printf("13. Lagg till en matning i matloggen\n");
+    printf("15. Skriv ut matloggen\n");
     printf("18. Frigor matloggen\n");
     printf("0. Avsluta\n");
     printf("Val: ");
@@ -235,6 +236,9 @@ int main(void) {
                 printf("Matloggen innehaller nu %d matning(ar).\n", matlogg_antal);
                 break;
             }
+            case 15:
+                skriv_matlogg(matlogg, matlogg_antal);
+                break;
             case 18:
                 if (matlogg_antal == 0) {
                     printf("Matloggen ar redan tom.\n");

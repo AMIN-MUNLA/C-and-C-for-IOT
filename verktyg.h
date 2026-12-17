@@ -19,4 +19,6 @@ void frigor_matlogg(double *logg);
 
 double *lagg_till_matning(double *logg, int *antal, double varde);
 
+void skriv_matlogg(double matlogg[], int antal);
+
 #endif
