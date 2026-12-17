@@ -14,5 +14,6 @@ int raknar_primtal_i_array(int tal[], int antal);
 void skriv_flera_tabeller(int tal[], int antal);
 void konvertera_serie(double *matningar, int antal);
 void byt_plats(double *a, double *b);
+double *ta_bort_senaste_matning(double *logg, int *antal);
 
 #endif
