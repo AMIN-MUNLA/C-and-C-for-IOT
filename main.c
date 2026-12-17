@@ -16,6 +16,7 @@ static void skriv_meny(void) {
     printf("10. Rakna primtal i en lista\n");
     printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
+    printf("18. Frigor matloggen\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -215,6 +216,17 @@ int main(void) {
                 printf("Efter: a = %.2f, b = %.2f\n", a, b);
                 break;
             }
+            case 18:
+                if (matlogg_antal == 0) {
+                    printf("Matloggen ar redan tom.\n");
+                    break;
+                }
+                frigor_matlogg(matlogg);
+                // Reset the log so we can add new measurements after clearing it.
+                matlogg = NULL;
+                matlogg_antal = 0;
+                printf("Matloggen har frigjorts.\n");
+                break;
             case 0:
                 // Free any measurements still in the log before the program exits.
                 if (matlogg != NULL) {
