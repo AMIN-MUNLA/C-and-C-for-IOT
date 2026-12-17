@@ -16,6 +16,7 @@ static void skriv_meny(void) {
     printf("10. Rakna primtal i en lista\n");
     printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
+    printf("13. Lagg till en matning i matloggen\n");
     printf("18. Frigor matloggen\n");
     printf("0. Avsluta\n");
     printf("Val: ");
@@ -29,7 +30,9 @@ int main(void) {
 
     do {
         skriv_meny();
-        scanf("%d", &val);
+        if (scanf("%d", &val) != 1) {
+            val = 0;
+        }
 
         switch (val) {
             case 1: {
@@ -214,6 +217,22 @@ int main(void) {
                 printf("Fore: a = %.2f, b = %.2f\n", a, b);
                 byt_plats(&a, &b);
                 printf("Efter: a = %.2f, b = %.2f\n", a, b);
+                break;
+            }
+            case 13: {
+                double varde;
+                printf("Ange matvarde att lagga till: ");
+                if (scanf("%lf", &varde) != 1) {
+                    // Clear the bad input so the next menu choice can be read.
+                    int tecken;
+                    while ((tecken = getchar()) != '\n' && tecken != EOF) {
+                    }
+                    printf("Ogiltigt matvarde.\n");
+                    break;
+                }
+
+                matlogg = lagg_till_matning(matlogg, &matlogg_antal, varde);
+                printf("Matloggen innehaller nu %d matning(ar).\n", matlogg_antal);
                 break;
             }
             case 18:
