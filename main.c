@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include "verktyg.h"
 
@@ -16,13 +15,18 @@ static void skriv_meny(void) {
     printf("10. Rakna primtal i en lista\n");
     printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
+    printf("13. Lagg till en matning\n");
+    printf("14. Ta bort senaste matningen\n");
+    printf("15. Skriv ut matloggen\n");
+    printf("16. Visa statistik\n");
+    printf("17. Kopiera matloggen\n");
+    printf("18. Frigor matloggen\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
 
 int main(void) {
     int val;
-    // Start with an empty log and keep it available between menu choices.
     double *matlogg = NULL;
     int matlogg_antal = 0;
 
@@ -94,7 +98,6 @@ int main(void) {
                     return 1;
                 }
 
-                // Check the count before using it as an array limit.
                 if (antal < 1 || antal > 20) {
                     printf("Ange ett antal mellan 1 och 20.\n");
                     break;
@@ -115,6 +118,7 @@ int main(void) {
                 printf("\n");
                 break;
             }
+
             case 8: {
                 double bredder[20], hojder[20];
                 int antal;
@@ -215,8 +219,12 @@ int main(void) {
                 printf("Efter: a = %.2f, b = %.2f\n", a, b);
                 break;
             }
+
+            case 15:
+                skriv_matlogg(matlogg, matlogg_antal);
+                break;
+
             case 0:
-                // Free any measurements still in the log before the program exits.
                 if (matlogg != NULL) {
                     frigor_matlogg(matlogg);
                     matlogg = NULL;
