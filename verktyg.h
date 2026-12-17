@@ -15,4 +15,8 @@ void skriv_flera_tabeller(int tal[], int antal);
 void konvertera_serie(double *matningar, int antal);
 void byt_plats(double *a, double *b);
 
+void frigor_matlogg(double *logg);
+
+double *lagg_till_matning(double *logg, int *antal, double varde);
+
 #endif
