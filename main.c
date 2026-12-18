@@ -17,6 +17,7 @@ static void skriv_meny(void) {
     printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
     printf("13. Lagg till en matning i matloggen\n");
+    printf("14. Ta bort senaste matningen\n");
     printf("15. Skriv ut matloggen\n");
     printf("16. Statistik for matloggen (min/max/medel)\n");
     printf("17. Kopiera matloggen\n");
@@ -238,6 +239,10 @@ int main(void) {
                 printf("Matloggen innehaller nu %d matning(ar).\n", matlogg_antal);
                 break;
             }
+            case 14:
+                matlogg = ta_bort_senaste_matning(matlogg, &matlogg_antal);
+                printf("Matloggen innehaller nu %d matning(ar).\n", matlogg_antal);
+                break;
             case 15:
                 skriv_matlogg(matlogg, matlogg_antal);
                 break;
@@ -250,6 +255,10 @@ int main(void) {
             case 17: {
                 int kopia_antal = matlogg_antal;
                 double *kopia = kopiera_matlogg(matlogg, matlogg_antal);
+                if (kopia == NULL && kopia_antal > 0) {
+                    printf("Kunde inte kopiera matloggen.\n");
+                    break;
+                }
                 printf("Kopierade %d matning(ar) till en ny logg:\n", kopia_antal);
                 skriv_matlogg(kopia, kopia_antal);
                 frigor_matlogg(kopia);
