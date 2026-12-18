@@ -14,6 +14,15 @@ int raknar_primtal_i_array(int tal[], int antal);
 void skriv_flera_tabeller(int tal[], int antal);
 void konvertera_serie(double *matningar, int antal);
 void byt_plats(double *a, double *b);
+
+void frigor_matlogg(double *logg);
+
+double *lagg_till_matning(double *logg, int *antal, double varde);
 double *ta_bort_senaste_matning(double *logg, int *antal);
+
+void skriv_matlogg(double matlogg[], int antal);
+
+void berakna_loggstatistik(double *logg, int antal, double *min_ut,
+                         double *max_ut, double *medel_ut);
 
 #endif

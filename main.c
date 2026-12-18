@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include "verktyg.h"
 
@@ -15,7 +16,11 @@ static void skriv_meny(void) {
     printf("10. Rakna primtal i en lista\n");
     printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
+    printf("13. Lagg till en matning i matloggen\n");
     printf("14. Ta bort senaste matningen\n");
+    printf("15. Skriv ut matloggen\n");
+    printf("16. Statistik for matloggen (min/max/medel)\n");
+    printf("18. Frigor matloggen\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -28,7 +33,9 @@ int main(void) {
 
     do {
         skriv_meny();
-        scanf("%d", &val);
+        if (scanf("%d", &val) != 1) {
+            val = 0;
+        }
 
         switch (val) {
             case 1: {
@@ -215,12 +222,46 @@ int main(void) {
                 printf("Efter: a = %.2f, b = %.2f\n", a, b);
                 break;
             }
+            case 13: {
+                double varde;
+                printf("Ange matvarde att lagga till: ");
+                if (scanf("%lf", &varde) != 1) {
+                    // Clear the bad input so the next menu choice can be read.
+                    int tecken;
+                    while ((tecken = getchar()) != '\n' && tecken != EOF) {
+                    }
+                    printf("Ogiltigt matvarde.\n");
+                    break;
+                }
 
+                matlogg = lagg_till_matning(matlogg, &matlogg_antal, varde);
+                printf("Matloggen innehaller nu %d matning(ar).\n", matlogg_antal);
+                break;
+            }
             case 14:
                 matlogg = ta_bort_senaste_matning(matlogg, &matlogg_antal);
                 printf("Matloggen innehaller nu %d matning(ar).\n", matlogg_antal);
                 break;
-
+            case 15:
+                skriv_matlogg(matlogg, matlogg_antal);
+                break;
+            case 16: {
+                double min, max, medel;
+                berakna_loggstatistik(matlogg, matlogg_antal, &min, &max, &medel);
+                printf("Min: %.2f, Max: %.2f, Medel: %.2f\n", min, max, medel);
+                break;
+            }
+            case 18:
+                if (matlogg_antal == 0) {
+                    printf("Matloggen ar redan tom.\n");
+                    break;
+                }
+                frigor_matlogg(matlogg);
+                // Reset the log so we can add new measurements after clearing it.
+                matlogg = NULL;
+                matlogg_antal = 0;
+                printf("Matloggen har frigjorts.\n");
+                break;
             case 0:
                 // Free any measurements still in the log before the program exits.
                 if (matlogg != NULL) {
