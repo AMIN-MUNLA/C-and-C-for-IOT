@@ -27,6 +27,7 @@ static void skriv_meny(void) {
 
 int main(void) {
     int val;
+    int exit_status = 0;
     // Start with an empty log and keep it available between menu choices.
     double *matlogg = NULL;
     int matlogg_antal = 0;
@@ -98,7 +99,8 @@ int main(void) {
 
                 printf("Hur manga matningar vill du mata in (max 20)? ");
                 if (scanf("%d", &antal) != 1) {
-                    return 1;
+                    exit_status = 1;
+                    goto cleanup;
                 }
 
                 // Check the count before using it as an array limit.
@@ -110,7 +112,8 @@ int main(void) {
                 for (int i = 0; i < antal; i++) {
                     printf("Matning %d (Celsius): ", i + 1);
                     if (scanf("%lf", &matningar[i]) != 1) {
-                        return 1;
+                        exit_status = 1;
+                        goto cleanup;
                     }
                 }
 
@@ -151,7 +154,7 @@ int main(void) {
                 printf("Hur manga tabeller vill du skriva ut (max 20)? ");
 
                 if (scanf("%d", &antal) != 1) {
-                    return 0;
+                    goto cleanup;
                 }
 
                 if (antal < 1 || antal > 20) {
@@ -163,7 +166,7 @@ int main(void) {
                     printf("Tal %d: ", i + 1);
 
                     if (scanf("%d", &tal[i]) != 1) {
-                        return 0;
+                        goto cleanup;
                     }
                 }
 
@@ -177,7 +180,7 @@ int main(void) {
 
                 printf("Hur manga tal vill du kontrollera (max 20)? ");
                 if (scanf("%d", &antal) != 1) {
-                    return 0;
+                    goto cleanup;
                 }
 
                 if (antal < 0 || antal > 20) {
@@ -188,7 +191,7 @@ int main(void) {
                 for (int i = 0; i < antal; i++) {
                     printf("Tal %d: ", i + 1);
                     if (scanf("%d", &tal[i]) != 1) {
-                        return 0;
+                        goto cleanup;
                     }
                 }
 
@@ -214,7 +217,8 @@ int main(void) {
 
                 printf("Ange tva tal, t.ex. \"3 7\": ");
                 if (scanf("%lf %lf", &a, &b) != 2) {
-                    return 1;
+                    exit_status = 1;
+                    goto cleanup;
                 }
 
                 printf("Fore: a = %.2f, b = %.2f\n", a, b);
@@ -263,12 +267,6 @@ int main(void) {
                 printf("Matloggen har frigjorts.\n");
                 break;
             case 0:
-                // Free any measurements still in the log before the program exits.
-                if (matlogg != NULL) {
-                    frigor_matlogg(matlogg);
-                    matlogg = NULL;
-                    matlogg_antal = 0;
-                }
                 printf("Avslutar.\n");
                 break;
 
@@ -278,5 +276,7 @@ int main(void) {
 
     } while (val != 0);
 
-    return 0;
+cleanup:
+    frigor_matlogg(matlogg);
+    return exit_status;
 }
