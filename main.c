@@ -1,5 +1,6 @@
 
 #include <stdio.h>
+#include <stdlib.h>
 #include "verktyg.h"
 
 static void skriv_meny(void) {
@@ -32,6 +33,9 @@ int main(void) {
     // Start with an empty log and keep it available between menu choices.
     double *matlogg = NULL;
     int matlogg_antal = 0;
+    Sensormatning *sensorregister = NULL;
+    int sensorregister_antal = 0;
+    (void)sensorregister_antal; // Used by the sensor menu options once they are added.
 
     do {
         skriv_meny();
@@ -292,5 +296,6 @@ int main(void) {
 
 cleanup:
     frigor_matlogg(matlogg);
+    free(sensorregister);
     return exit_status;
 }
