@@ -1,12 +1,20 @@
 # Uppdrag 4: Sensorregistret
 
-Det här är grupp A:s arbetsplan för uppdrag 4. Vi fortsätter i samma repo och behåller menyval 1–18. De nya valen 19–24 arbetar med ett eget sensorregister, skilt från mätloggen i uppdrag 3.
+Det här är grupp A:s gemensamma arbetsinstruktion för uppdrag 4. Här finns uppdelningen, vad var och en ska bygga, turordningen för merge och sluttestet. Vi fortsätter i samma repo och behåller menyval 1–18. Val 19–24 arbetar med ett eget sensorregister, skilt från mätloggen i uppdrag 3.
 
 [Sebastians uppgiftsblad](https://drive.google.com/file/d/1w4Sw3MowTO2y9rhZQcfmsY-RZPnsdnSH/view) är facit för filnamn, signaturer och menyval. Vem som gör vad och ordningen nedan är vår plan.
 
 ## Innan du börjar
 
 Den gemensamma grunden ligger på `main`: typen `Sensormatning` med `char namn[50]` och `double varde`, ett sensorregister som börjar på `NULL` med antalet 0 samt frigöring vid avslut. Ändra inte grunden i varje gren.
+
+| Person | Menyval | Fil | Grenförslag |
+|---|---|---|---|
+| Sheriff | 19: lägg till | `sensor_lagg_till.c` | `sheriff/uppdrag4` |
+| Andreas | 20: visa, 21: medelvärde | `sensor_skriv.c`, `sensor_medelvarde.c` | `andreas/uppdrag4` |
+| Joel | 22: sök | `sensor_hitta.c` | `joel/uppdrag4` |
+| Shady | 23: spara | `sensor_spara.c` | `shady/uppdrag4-val23` (finns redan) |
+| Amin | 24: läs in | `sensor_lasa.c` | `amin/uppdrag4` |
 
 ```bash
 git switch main
@@ -15,6 +23,8 @@ git switch -c dittnamn/uppdrag4
 ```
 
 Byt ut `dittnamn` mot ditt namn. Har du redan en gren för fyran fortsätter du på den. Alla kan koda samtidigt. Lägg till din `.c`-fil, deklarationen före `#endif` i `verktyg.h` och ditt menyval och `case` före val 0 i `main.c`. Lägg din rad på rätt plats i nummerordningen när andra val kommit in. Lägg inte till de andras val eller testdata i din commit.
+
+Alla sensorfiler inkluderar `verktyg.h`. Inmatning i menyn ska kontrolleras innan inlästa variabler används. Behåll den gemensamma städningen vid avslut så att varken mätloggen eller sensorregistret lämnas kvar i minnet.
 
 ## Sheriff: val 19, lägg till en mätning
 
@@ -68,6 +78,8 @@ void spara_sensorregister(const char *filnamn, Sensormatning *reg, int antal);
 - Filen ska innehålla ett namn utan mellanslag och ett tal per rad, separerade med mellanslag. Inga kolon eller rubriker. Exempel: `Temp-ute 18.50`. Skilj på formatet i filen och utskriften på skärmen i val 20.
 - Testa två poster, tomt register och en sökväg i en katalog som inte finns. Öppna en sparad fil i en texteditor och kolla ordningen och innehållet.
 
+Fortsätt i [PR #11](https://github.com/AMIN-MUNLA/C-and-C-for-IOT/pull/11). Behåll textformatet därifrån, men kontrollera de två ändringarna ovan innan merge: menyvalet frågar efter filnamnet och funktionen har uppgiftsbladets `void`-signatur. Skriv inte ut att filen sparades om öppningen eller skrivningen misslyckades.
+
 ## Amin: val 24, läs in registret
 
 Fil: `sensor_lasa.c`.
@@ -79,13 +91,26 @@ Sensormatning *lasa_sensorregister(const char *filnamn, int *antal_ut);
 - Öppna filen med `fopen(filnamn, "r")`. Om öppningen misslyckas, skriv ett felmeddelande, sätt `*antal_ut` till 0 och returnera `NULL`.
 - Läs namn och värde med `fscanf(fil, "%49s %lf", namn, &varde)`. Så länge två fält läses, använd funktionen från val 19 för att lägga in posten. Stäng filen, sätt antalet och returnera det nya registret.
 - I `case 24`: fråga efter filnamnet med samma längdgräns som val 23. Frigör det gamla registret innan du ersätter det med resultatet från inläsningen, enligt uppgiftsbladet.
-- Testa två poster, tom fil, saknad fil och att läsa in två gånger i samma körning. Det slutliga testet använder funktionen från 19 och en fil skapad med 23.
+- Testa två poster, tom fil, saknad fil och att läsa in två gånger i samma körning. Återanvänd funktionen från val 19 i stället för att lägga en egen kopia av den i produktionskoden. Det slutliga testet använder den riktiga funktionen från 19 och en fil skapad med 23.
 
 ## När du är klar med din del
 
-1. Bygg och testa på din gren. Gör en commit med bara din del och pusha din gren. Skriv kort vad du testade i Discord eller i din PR.
-2. Vi mergar **en gren i taget**: **Sheriff (19) → Andreas (20 och 21) → Joel (22) → Shady (23) → Amin (24)**. Val 19 måste ligga på `main` före 24 eftersom 24 anropar funktionen från 19.
-3. När det är din tur, hämta senaste `main` och merga in den i **din gren**. Bygg och testa igen innan du mergar din gren till `main`. Skriv när din del ligger på `main` så nästa person kan börja. Om en lokal merge ger konflikt, avbryt med `git merge --abort` och be Sebastian om hjälp, enligt uppgiftsbladet.
+1. Bygg och testa på din gren. Kolla med `git diff` att bara din del har ändrats. Lägg till dina filer, gör en commit och pusha din egen gren med `git push -u origin HEAD` första gången. Därefter räcker `git push`. Om du öppnar en PR, använd den för testresultat och kodgranskning. Du kan pusha och öppna en PR innan det är din tur att merga.
+2. Vi mergar **en gren i taget**: **Sheriff (19) → Andreas (20 och 21) → Joel (22) → Shady (23) → Amin (24)**. Val 19 måste ligga på `main` före 24 eftersom 24 anropar funktionen från 19. Kolla på GitHub att föregående dels ändringar verkligen finns på `main`; en push till en egen gren räknas inte som merge.
+3. När det är din tur, hämta senaste `main` och merga in den i **din gren**. Bygg och testa igen, pusha vid behov och merga sedan till `main`. Merga inte om bygget eller testet misslyckas.
+4. Om en lokal merge ger konflikt, avbryt med `git merge --abort` och be Sebastian om hjälp, enligt uppgiftsbladet. Om GitHub visar en konflikt, merga inte där.
+
+Exempel när det är din tur. Byt ut `dittnamn/uppdrag4` mot din faktiska gren:
+
+```bash
+git fetch origin
+git switch dittnamn/uppdrag4
+git merge origin/main
+# Bygg och testa här innan du fortsätter.
+git push
+```
+
+Merga därefter din PR på GitHub, eller följ uppgiftsbladets lokala Git-steg om ni mergar i terminalen. Välj ett sätt, inte båda. Kolla till sist att ändringen ligger på `main` innan nästa person går vidare.
 
 ## Sluttest på main
 
@@ -103,7 +128,7 @@ gcc -Wall -Wextra -Wpedantic -std=c17 main.c temperatur.c geometri.c \
 
 1. Prova val **1–24**, så att inget från de tidigare uppdragen har försvunnit.
 2. Lägg till `Temp-ute 18.5` och `Temp-inne 21.0` med 19. Visa dem med 20, kolla medelvärdet `19.75` med 21 och sök med 22.
-3. Spara med 23 till en testfil. Kontrollera de två raderna i en texteditor. Avsluta med 0, starta om och läs tillbaka samma fil med 24. Visa med 20 och jämför namn och värden med det du sparade.
+3. Spara med 23 till en testfil utanför repot, med ett filnamn utan mellanslag. Kontrollera de två raderna i en texteditor. Avsluta med 0, starta om och läs tillbaka samma fil med 24. Visa med 20 och jämför namn, ordning och värden med det du sparade.
 4. Prova att läsa en fil som inte finns. Programmet ska inte krascha. Kontrollera även att 0 avslutar både med ett tomt register och med poster kvar.
 5. Kör `git status --short` efter bygget; det ska inte visa några ändringar. Håll testfiler utanför repot. Kör också `git log --oneline --graph --all` och kontrollera att allas arbete finns med.
 
