@@ -23,6 +23,7 @@ static void skriv_meny(void) {
     printf("16. Statistik for matloggen (min/max/medel)\n");
     printf("17. Kopiera matloggen\n");
     printf("18. Frigor matloggen\n");
+    printf("23. Spara sensorregistret till fil\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -35,7 +36,6 @@ int main(void) {
     int matlogg_antal = 0;
     Sensormatning *sensorregister = NULL;
     int sensorregister_antal = 0;
-    (void)sensorregister_antal; // Used by the sensor menu options once they are added.
 
     do {
         skriv_meny();
@@ -283,6 +283,14 @@ int main(void) {
                 matlogg = NULL;
                 matlogg_antal = 0;
                 printf("Matloggen har frigjorts.\n");
+                break;
+            case 23:
+                if (spara_sensorregister(sensorregister, sensorregister_antal,
+                                         "sensorregister.txt")) {
+                    printf("Sensorregistret sparades till sensorregister.txt.\n");
+                } else {
+                    printf("Kunde inte spara sensorregistret.\n");
+                }
                 break;
             case 0:
                 printf("Avslutar.\n");
