@@ -284,14 +284,17 @@ int main(void) {
                 matlogg_antal = 0;
                 printf("Matloggen har frigjorts.\n");
                 break;
-            case 23:
-                if (spara_sensorregister(sensorregister, sensorregister_antal,
-                                         "sensorregister.txt")) {
-                    printf("Sensorregistret sparades till sensorregister.txt.\n");
-                } else {
-                    printf("Kunde inte spara sensorregistret.\n");
+            case 23: {
+                char filnamn[100];
+                printf("Ange filnamn: ");
+                if (scanf("%99s", filnamn) != 1) {
+                    printf("Kunde inte lasa filnamnet.\n");
+                    break;
                 }
+
+                spara_sensorregister(filnamn, sensorregister, sensorregister_antal);
                 break;
+            }
             case 0:
                 printf("Avslutar.\n");
                 break;

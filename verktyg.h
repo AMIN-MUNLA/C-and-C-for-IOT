@@ -31,7 +31,6 @@ void skriv_matlogg(double matlogg[], int antal);
 void berakna_loggstatistik(double *logg, int antal, double *min_ut,
                          double *max_ut, double *medel_ut);
 
-int spara_sensorregister(const Sensormatning *registerdata, int antal,
-                        const char *filnamn);
+void spara_sensorregister(const char *filnamn, Sensormatning *reg, int antal);
 
 #endif
