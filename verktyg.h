@@ -1,6 +1,11 @@
 #ifndef VERKTYG_H
 #define VERKTYG_H
 
+typedef struct {
+    char namn[50];
+    double varde;
+} Sensormatning;
+
 double celsius_till_fahrenheit(double celsius);
 double rektangelarea(double bredd, double hojd);
 void skriv_multiplikationstabell(int tal);
@@ -15,7 +20,15 @@ void skriv_flera_tabeller(int tal[], int antal);
 void konvertera_serie(double *matningar, int antal);
 void byt_plats(double *a, double *b);
 
+void frigor_matlogg(double *logg);
+
+double *lagg_till_matning(double *logg, int *antal, double varde);
+double *ta_bort_senaste_matning(double *logg, int *antal);
+double *kopiera_matlogg(double *logg, int antal);
+
 void skriv_matlogg(double matlogg[], int antal);
-void frigor_matlogg(double *matlogg);
+
+void berakna_loggstatistik(double *logg, int antal, double *min_ut,
+                         double *max_ut, double *medel_ut);
 
 #endif

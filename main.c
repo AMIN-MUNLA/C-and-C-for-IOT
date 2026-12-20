@@ -1,4 +1,6 @@
+
 #include <stdio.h>
+#include <stdlib.h>
 #include "verktyg.h"
 
 static void skriv_meny(void) {
@@ -15,10 +17,10 @@ static void skriv_meny(void) {
     printf("10. Rakna primtal i en lista\n");
     printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
-    printf("13. Lagg till en matning\n");
+    printf("13. Lagg till en matning i matloggen\n");
     printf("14. Ta bort senaste matningen\n");
     printf("15. Skriv ut matloggen\n");
-    printf("16. Visa statistik\n");
+    printf("16. Statistik for matloggen (min/max/medel)\n");
     printf("17. Kopiera matloggen\n");
     printf("18. Frigor matloggen\n");
     printf("0. Avsluta\n");
@@ -27,12 +29,19 @@ static void skriv_meny(void) {
 
 int main(void) {
     int val;
+    int exit_status = 0;
+    // Start with an empty log and keep it available between menu choices.
     double *matlogg = NULL;
     int matlogg_antal = 0;
+    Sensormatning *sensorregister = NULL;
+    int sensorregister_antal = 0;
+    (void)sensorregister_antal; // Used by the sensor menu options once they are added.
 
     do {
         skriv_meny();
-        scanf("%d", &val);
+        if (scanf("%d", &val) != 1) {
+            val = 0;
+        }
 
         switch (val) {
             case 1: {
@@ -95,9 +104,11 @@ int main(void) {
 
                 printf("Hur manga matningar vill du mata in (max 20)? ");
                 if (scanf("%d", &antal) != 1) {
-                    return 1;
+                    exit_status = 1;
+                    goto cleanup;
                 }
 
+                // Check the count before using it as an array limit.
                 if (antal < 1 || antal > 20) {
                     printf("Ange ett antal mellan 1 och 20.\n");
                     break;
@@ -106,7 +117,8 @@ int main(void) {
                 for (int i = 0; i < antal; i++) {
                     printf("Matning %d (Celsius): ", i + 1);
                     if (scanf("%lf", &matningar[i]) != 1) {
-                        return 1;
+                        exit_status = 1;
+                        goto cleanup;
                     }
                 }
 
@@ -118,7 +130,6 @@ int main(void) {
                 printf("\n");
                 break;
             }
-
             case 8: {
                 double bredder[20], hojder[20];
                 int antal;
@@ -148,7 +159,7 @@ int main(void) {
                 printf("Hur manga tabeller vill du skriva ut (max 20)? ");
 
                 if (scanf("%d", &antal) != 1) {
-                    return 0;
+                    goto cleanup;
                 }
 
                 if (antal < 1 || antal > 20) {
@@ -160,7 +171,7 @@ int main(void) {
                     printf("Tal %d: ", i + 1);
 
                     if (scanf("%d", &tal[i]) != 1) {
-                        return 0;
+                        goto cleanup;
                     }
                 }
 
@@ -174,7 +185,7 @@ int main(void) {
 
                 printf("Hur manga tal vill du kontrollera (max 20)? ");
                 if (scanf("%d", &antal) != 1) {
-                    return 0;
+                    goto cleanup;
                 }
 
                 if (antal < 0 || antal > 20) {
@@ -185,7 +196,7 @@ int main(void) {
                 for (int i = 0; i < antal; i++) {
                     printf("Tal %d: ", i + 1);
                     if (scanf("%d", &tal[i]) != 1) {
-                        return 0;
+                        goto cleanup;
                     }
                 }
 
@@ -211,7 +222,8 @@ int main(void) {
 
                 printf("Ange tva tal, t.ex. \"3 7\": ");
                 if (scanf("%lf %lf", &a, &b) != 2) {
-                    return 1;
+                    exit_status = 1;
+                    goto cleanup;
                 }
 
                 printf("Fore: a = %.2f, b = %.2f\n", a, b);
@@ -219,17 +231,60 @@ int main(void) {
                 printf("Efter: a = %.2f, b = %.2f\n", a, b);
                 break;
             }
+            case 13: {
+                double varde;
+                printf("Ange matvarde att lagga till: ");
+                if (scanf("%lf", &varde) != 1) {
+                    // Clear the bad input so the next menu choice can be read.
+                    int tecken;
+                    while ((tecken = getchar()) != '\n' && tecken != EOF) {
+                    }
+                    printf("Ogiltigt matvarde.\n");
+                    break;
+                }
 
+                matlogg = lagg_till_matning(matlogg, &matlogg_antal, varde);
+                printf("Matloggen innehaller nu %d matning(ar).\n", matlogg_antal);
+                break;
+            }
+            case 14:
+                matlogg = ta_bort_senaste_matning(matlogg, &matlogg_antal);
+                printf("Matloggen innehaller nu %d matning(ar).\n", matlogg_antal);
+                break;
             case 15:
                 skriv_matlogg(matlogg, matlogg_antal);
                 break;
-
-            case 0:
-                if (matlogg != NULL) {
-                    frigor_matlogg(matlogg);
-                    matlogg = NULL;
-                    matlogg_antal = 0;
+            case 16: {
+                double min, max, medel;
+                berakna_loggstatistik(matlogg, matlogg_antal, &min, &max, &medel);
+                printf("Min: %.2f, Max: %.2f, Medel: %.2f\n", min, max, medel);
+                break;
+            }
+            case 17: {
+                int kopia_antal = matlogg_antal;
+                double *kopia = kopiera_matlogg(matlogg, matlogg_antal);
+                if (kopia == NULL && kopia_antal > 0) {
+                    printf("Kunde inte kopiera matloggen.\n");
+                    break;
                 }
+                printf("Kopierade %d matning(ar) till en ny logg:\n", kopia_antal);
+                skriv_matlogg(kopia, kopia_antal);
+                frigor_matlogg(kopia);
+                printf("(Kopian ar nu frigjord igen -- den var bara for testet.)\n");
+                break;
+            }
+            case 18:
+                if (matlogg_antal == 0) {
+                    printf("Matloggen ar redan tom.\n");
+                    break;
+                }
+                frigor_matlogg(matlogg);
+                // Reset the log so we can add new measurements after clearing it.
+                matlogg = NULL;
+                matlogg_antal = 0;
+                printf("Matloggen har frigjorts.\n");
+                break;
+            case 0:
                 printf("Avslutar.\n");
                 break;
 
@@ -239,5 +294,8 @@ int main(void) {
 
     } while (val != 0);
 
-    return 0;
+cleanup:
+    frigor_matlogg(matlogg);
+    free(sensorregister);
+    return exit_status;
 }
