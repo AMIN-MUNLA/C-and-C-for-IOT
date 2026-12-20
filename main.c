@@ -23,6 +23,8 @@ static void skriv_meny(void) {
     printf("16. Statistik for matloggen (min/max/medel)\n");
     printf("17. Kopiera matloggen\n");
     printf("18. Frigor matloggen\n");
+    printf("20. Skriv ut sensorregistret\n");
+    printf("21. Berakna medelvarde for sensormatningarna\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -130,6 +132,7 @@ int main(void) {
                 printf("\n");
                 break;
             }
+
             case 8: {
                 double bredder[20], hojder[20];
                 int antal;
@@ -231,6 +234,7 @@ int main(void) {
                 printf("Efter: a = %.2f, b = %.2f\n", a, b);
                 break;
             }
+
             case 13: {
                 double varde;
                 printf("Ange matvarde att lagga till: ");
@@ -247,19 +251,23 @@ int main(void) {
                 printf("Matloggen innehaller nu %d matning(ar).\n", matlogg_antal);
                 break;
             }
+
             case 14:
                 matlogg = ta_bort_senaste_matning(matlogg, &matlogg_antal);
                 printf("Matloggen innehaller nu %d matning(ar).\n", matlogg_antal);
                 break;
+
             case 15:
                 skriv_matlogg(matlogg, matlogg_antal);
                 break;
+
             case 16: {
                 double min, max, medel;
                 berakna_loggstatistik(matlogg, matlogg_antal, &min, &max, &medel);
                 printf("Min: %.2f, Max: %.2f, Medel: %.2f\n", min, max, medel);
                 break;
             }
+
             case 17: {
                 int kopia_antal = matlogg_antal;
                 double *kopia = kopiera_matlogg(matlogg, matlogg_antal);
@@ -273,6 +281,7 @@ int main(void) {
                 printf("(Kopian ar nu frigjord igen -- den var bara for testet.)\n");
                 break;
             }
+
             case 18:
                 if (matlogg_antal == 0) {
                     printf("Matloggen ar redan tom.\n");
@@ -284,6 +293,20 @@ int main(void) {
                 matlogg_antal = 0;
                 printf("Matloggen har frigjorts.\n");
                 break;
+
+            case 20:
+                skriv_sensorregister(sensorregister, sensorregister_antal);
+                break;
+
+            case 21:
+                if (sensorregister_antal == 0) {
+                    printf("Sensorregistret ar tomt.\n");
+                } else {
+                    printf("Medelvardet ar %.2f\n",
+                           medelvarde_sensorregister(sensorregister, sensorregister_antal));
+                }
+                break;
+
             case 0:
                 printf("Avslutar.\n");
                 break;

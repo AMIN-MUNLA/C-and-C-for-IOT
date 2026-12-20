@@ -31,4 +31,8 @@ void skriv_matlogg(double matlogg[], int antal);
 void berakna_loggstatistik(double *logg, int antal, double *min_ut,
                          double *max_ut, double *medel_ut);
 
+/* Uppdrag 4 */
+void skriv_sensorregister(Sensormatning *reg, int antal);
+double medelvarde_sensorregister(Sensormatning *reg, int antal);
+
 #endif
