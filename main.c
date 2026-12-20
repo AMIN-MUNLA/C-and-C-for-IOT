@@ -24,6 +24,7 @@ static void skriv_meny(void) {
     printf("17. Kopiera matloggen\n");
     printf("18. Frigor matloggen\n");
     printf("19. Lagg till en sensormatning\n");
+    printf("22. Sok efter en sensor\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -310,6 +311,23 @@ int main(void) {
                                                          namn, varde);
                 printf("Sensorregistret innehaller nu %d post(er).\n",
                        sensorregister_antal);
+                break;
+            }
+            case 22: {
+                char namn[50];
+                printf("Ange sensorns namn: ");
+                if (scanf("%49s", namn) != 1) {
+                    printf("Ogiltigt namn.\n");
+                    break;
+                }
+
+                int index = hitta_sensor(sensorregister, sensorregister_antal, namn);
+                if (index == -1) {
+                    printf("Sensorn %s finns inte i registret.\n", namn);
+                } else {
+                    printf("Sensorn %s finns pa index %d med vardet %.2f\n",
+                           namn, index, sensorregister[index].varde);
+                }
                 break;
             }
             case 0:
