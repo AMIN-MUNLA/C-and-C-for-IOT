@@ -23,6 +23,7 @@ static void skriv_meny(void) {
     printf("16. Statistik for matloggen (min/max/medel)\n");
     printf("17. Kopiera matloggen\n");
     printf("18. Frigor matloggen\n");
+    printf("19. Lagg till en sensormatning\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -284,6 +285,33 @@ int main(void) {
                 matlogg_antal = 0;
                 printf("Matloggen har frigjorts.\n");
                 break;
+            case 19: {
+                char namn[50];
+                double varde;
+
+                printf("Namn pa sensorn (utan mellanslag): ");
+                if (scanf("%49s", namn) != 1) {
+                    printf("Ogiltigt namn.\n");
+                    break;
+                }
+
+                printf("Matvarde: ");
+                if (scanf("%lf", &varde) != 1) {
+                    // Clear the bad input so the next menu choice can be read.
+                    int tecken;
+                    while ((tecken = getchar()) != '\n' && tecken != EOF) {
+                    }
+                    printf("Ogiltigt matvarde.\n");
+                    break;
+                }
+
+                sensorregister = lagg_till_sensormatning(sensorregister,
+                                                         &sensorregister_antal,
+                                                         namn, varde);
+                printf("Sensorregistret innehaller nu %d post(er).\n",
+                       sensorregister_antal);
+                break;
+            }
             case 0:
                 printf("Avslutar.\n");
                 break;
