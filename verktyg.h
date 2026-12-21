@@ -33,5 +33,8 @@ void berakna_loggstatistik(double *logg, int antal, double *min_ut,
 
 Sensormatning *lagg_till_sensormatning(Sensormatning *reg, int *antal,
                                       const char *namn, double varde);
+void skriv_sensorregister(Sensormatning *reg, int antal);
+double medelvarde_sensorregister(Sensormatning *reg, int antal);
 int hitta_sensor(Sensormatning *reg, int antal, const char *namn);
+
 #endif
