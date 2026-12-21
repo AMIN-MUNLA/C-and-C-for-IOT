@@ -3,6 +3,7 @@
 #include "verktyg.h"
 
 void spara_sensorregister(const char *filnamn, Sensormatning *reg, int antal) {
+    // Write mode replaces any old contents with the current register.
     FILE *fil = fopen(filnamn, "w");
     if (fil == NULL) {
         printf("Kunde inte oppna filen %s.\n", filnamn);
