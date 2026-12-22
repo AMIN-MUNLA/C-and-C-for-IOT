@@ -27,6 +27,7 @@ static void skriv_meny(void) {
     printf("21. Berakna medelvarde for sensormatningarna\n");
     printf("22. Sok efter en sensor\n");
     printf("23. Spara sensorregistret till fil\n");
+    printf("24. Las in sensorregistret fran fil\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -371,6 +372,21 @@ int main(void) {
                 // to the function that saves them to a file.
                 spara_sensorregister(filnamn, sensorregister, sensorregister_antal);
 
+                break;
+            }
+
+            case 24: {
+                char filnamn[100];
+                printf("Ange filnamn: ");
+                if (scanf("%99s", filnamn) != 1) {
+                    printf("Kunde inte lasa filnamnet.\n");
+                    break;
+                }
+
+                // Replace the old register with the contents of the file.
+                free(sensorregister);
+                sensorregister = lasa_sensorregister(filnamn, &sensorregister_antal);
+                printf("Sensorregistret innehaller nu %d post(er).\n", sensorregister_antal);
                 break;
             }
 
