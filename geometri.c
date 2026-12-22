@@ -1,7 +1,8 @@
 #include "verktyg.h"
 
 double rektangelarea(double bredd, double hojd) {
-    return bredd * hojd;
+    // Arean ar bredden ganger hojden
+    return (bredd * hojd);
 }
 
 void storst_rektangel(double bredder[], double hojder[], int antal, double *storsta_area_ut, int *index_ut)
