@@ -26,6 +26,7 @@ static void skriv_meny(void) {
     printf("20. Skriv ut sensorregistret\n");
     printf("21. Berakna medelvarde for sensormatningarna\n");
     printf("22. Sok efter en sensor\n");
+    printf("23. Spara sensorregistret till fil\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -351,6 +352,25 @@ int main(void) {
                     printf("Sensorn %s finns pa index %d med vardet %.2f\n",
                            namn, index, sensorregister[index].varde);
                 }
+                break;
+            }
+
+            case 23: {
+                // Let the user choose a filename instead of using a fixed one.
+                char filnamn[100];
+                printf("Ange filnamn: ");
+
+                // Read up to 99 characters to leave space for the null terminator.
+                // If the input fails, return to the menu without saving.
+                if (scanf("%99s", filnamn) != 1) {
+                    printf("Kunde inte lasa filnamnet.\n");
+                    break;
+                }
+
+                // Pass the filename, sensor register and number of measurements
+                // to the function that saves them to a file.
+                spara_sensorregister(filnamn, sensorregister, sensorregister_antal);
+
                 break;
             }
 
