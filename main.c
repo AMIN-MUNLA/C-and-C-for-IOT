@@ -356,18 +356,24 @@ int main(void) {
             }
 
             case 23: {
-                // Let the user choose where to save the register.
+                // Let the user choose a filename instead of using a fixed one.
                 char filnamn[100];
                 printf("Ange filnamn: ");
-                // Leave room for the null terminator and skip saving if input fails.
+
+                // Read up to 99 characters to leave space for the null terminator.
+                // If the input fails, return to the menu without saving.
                 if (scanf("%99s", filnamn) != 1) {
                     printf("Kunde inte lasa filnamnet.\n");
                     break;
                 }
 
+                // Pass the filename, sensor register and number of measurements
+                // to the function that saves them to a file.
                 spara_sensorregister(filnamn, sensorregister, sensorregister_antal);
+
                 break;
             }
+
             case 0:
                 printf("Avslutar.\n");
                 break;
