@@ -39,4 +39,6 @@ int hitta_sensor(Sensormatning *reg, int antal, const char *namn);
 
 void spara_sensorregister(const char *filnamn, Sensormatning *reg, int antal);
 
+Sensormatning *lasa_sensorregister(const char *filnamn, int *antal_ut);
+
 #endif
