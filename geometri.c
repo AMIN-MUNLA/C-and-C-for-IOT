@@ -1,6 +1,7 @@
 #include "verktyg.h"
 
 double rektangelarea(double bredd, double hojd) {
+    // Arean ar bredden ganger hojden
     double area = bredd * hojd;
     return area;
 }
