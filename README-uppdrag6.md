@@ -10,27 +10,27 @@ Vi fortsätter i samma repository. Uppdrag 5 är färdigmergat på `main` och de
 
 | Person | Del 1 – Gemensamt | Del 2 – Eget arbete | Extra ansvar |
 | --- | --- | --- | --- |
-| **Amin** | **Leder omställningen med Shady** | Primtal och kalkylator, val 4, 6, 10, 12 | Första överlämningen med Shady |
-| **Shady** | **Leder omställningen med Amin** | Temperatur, val 1, 7 | Första överlämningen med Amin |
+| **Amin** | Börjar med omställningen tillsammans med Shady | Primtal och kalkylator, val 4, 6, 10, 12 | Första överlämningen med Shady |
+| **Shady** | Börjar med omställningen tillsammans med Amin | Temperatur, val 1, 7 | Första överlämningen med Amin |
 | Joel | Deltar i omställningen och kontrollen | Geometri, val 2, 8 | Kontrollera mätloggen (13–18) efter sin merge |
 | Andreas | Deltar i omställningen och kontrollen | Multiplikation, val 3, 9 | Kontrollera rent bygge och val 1–12 |
 | Sheriff | Deltar i omställningen och kontrollen | FizzBuzz, val 5, 11 | Kontrollera sensorregistret (19–24), spara/läs fil och slutlig checklista |
 
 **Arbetsordning och överlämning**
 
-1. Amin och Shady samordnar Del 1 med hela gruppen och ser till att den gemensamma C++-basen är klar på `main`.
+1. Amin och Shady börjar med Del 1 tillsammans med hela gruppen. Den gemensamma C++-basen ska vara klar på `main` innan vi går vidare.
 2. Amin och Shady gör sina egna uppgifter i Del 2 på varsin branch, testar och mergar en i taget. När båda är klara lämnar de över till Joel med aktuell commit och testresultat.
 3. Joel gör sin del och kontrollerar mätloggen. När han har mergat lämnar han över till Andreas.
 4. Andreas gör sin del, kontrollerar bygget och val 1–12, mergar och lämnar över till Sheriff.
 5. Sheriff gör sin del, kontrollerar sensorregistret och genomför slutkontrollen tillsammans med gruppen.
 
-Alla ansvarar för sin egen kod, sina tester och sin merge. Den som har lämnat över behöver inte leda eller granska nästa persons arbete. Om en fråga uppstår hjälps vi åt. De extra kontrollerna fördelar arbetet jämnare eftersom Amin och Shady tar den första omställningen.
+Alla ansvarar för sin egen kod, sina tester och sin merge. När en person har lämnat över tar nästa person ansvar för sin egen del. Om en fråga uppstår hjälps vi åt. De extra kontrollerna fördelar arbetet jämnare eftersom Amin och Shady tar den första omställningen.
 
-Fördelningen är vårt förslag. Sebastian kräver att hela gruppen gör Del 1 tillsammans. Amin och Shady leder arbetet, men Del 1 ska inte delas upp i fem individuella branches. Vi behåller samma modulägare som i uppdrag 1–2.
+Fördelningen är vårt förslag. Sebastian kräver att hela gruppen gör Del 1 tillsammans. Amin och Shady börjar med omställningen tillsammans med övriga, utan att Del 1 delas upp i fem individuella branches. Vi behåller samma modulägare som i uppdrag 1–2.
 
 ## Del 1 – Bygg om hela projektet till C++ (s. 2–7)
 
-**Ansvariga för samordningen: Amin och Shady. Alla fem deltar.** En gemensam ändring på `main`.
+**Amin och Shady börjar. Alla fem deltar.** En gemensam ändring på `main`.
 
 - [ ] Hämta senaste `main` (`git switch main`, `git pull`). Kontrollera först `git status`.
 - [ ] Byt namn på alla 19 `.c`-filer till `.cpp` med `git mv`. Behåll `verktyg.h`.
