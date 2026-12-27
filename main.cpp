@@ -38,6 +38,7 @@ static void skriv_meny(void) {
 int main(void) {
     int val;
     int exit_status = 0;
+
     // Start with an empty log and keep it available between menu choices.
     double *matlogg = NULL;
     int matlogg_antal = 0;
@@ -72,10 +73,15 @@ int main(void) {
                 break;
             }
 
+            // Menyval 3: Multiplikationstabell
             case 3: {
                 int tal;
-                printf("Ange ett tal: ");
-                scanf("%d", &tal);
+
+                std::cout << "Ange ett tal: ";
+                if (!(std::cin >> tal)) {
+                    goto cleanup;
+                }
+
                 skriv_multiplikationstabell(tal);
                 break;
             }
@@ -164,25 +170,26 @@ int main(void) {
                 break;
             }
 
+            // Menyval 9: Flera multiplikationstabeller
             case 9: {
                 int tal[20];
                 int antal;
 
-                printf("Hur manga tabeller vill du skriva ut (max 20)? ");
+                std::cout << "Hur manga tabeller vill du skriva ut (max 20)? ";
 
-                if (scanf("%d", &antal) != 1) {
+                if (!(std::cin >> antal)) {
                     goto cleanup;
                 }
 
                 if (antal < 1 || antal > 20) {
-                    printf("Ange ett antal mellan 1 och 20.\n");
+                    std::cout << "Ange ett antal mellan 1 och 20.\n";
                     break;
                 }
 
                 for (int i = 0; i < antal; i++) {
-                    printf("Tal %d: ", i + 1);
+                    std::cout << "Tal " << i + 1 << ": ";
 
-                    if (scanf("%d", &tal[i]) != 1) {
+                    if (!(std::cin >> tal[i])) {
                         goto cleanup;
                     }
                 }
@@ -341,7 +348,7 @@ int main(void) {
                            medelvarde_sensorregister(sensorregister, sensorregister_antal));
                 }
                 break;
-                
+
             case 22: {
                 char namn[50];
                 printf("Ange sensorns namn: ");
