@@ -1,114 +1,124 @@
-# Uppdrag 6: Verktygslådan blir C++
+# Uppdrag 6 – Verktygslådan blir C++
 
 **Grupp A | JENSEN YH | Programmering i C och C++ med Git**
 
-Lärare: Sebastian Öhman  
-Repository: [C-and-C-for-IOT](https://github.com/AMIN-MUNLA/C-and-C-for-IOT)  
-Underlag: [Gruppprojekt - Uppdrag 6, version 1.0, s. 1-14](https://drive.google.com/file/d/1qjhTfKBhBENv-1BvIz60gPuXIFPNXLSN/view)  
-Status: **Arbetsplan, inte genomfört.** Fördelningen är ett förslag som gruppen bekräftar innan vi börjar.
+Vi fortsätter i samma repository. Uppdrag 5 är färdigmergat på `main` och de 24 menyvalen är testade. Nu byter vi från C till C++ utan att lägga till nya funktioner.
 
-## 1. Förutsättning: avsluta uppdrag 5
+[Uppgiftsblad från Sebastian, s. 1–14](https://drive.google.com/file/d/1qjhTfKBhBENv-1BvIz60gPuXIFPNXLSN/view) · [Gruppens repo](https://github.com/AMIN-MUNLA/C-and-C-for-IOT)
 
-Uppdrag 6 bygger vidare på samma repository och samma 24 menyval. Uppdrag 5 måste först vara färdigt i `main`.
+## Arbetsfördelning
 
-Vid kontrollen den 25 december var [Shadys PR #16](https://github.com/AMIN-MUNLA/C-and-C-for-IOT/pull/16) fortfarande öppen och inte mergad. Amin och Shady slutför temperaturkonflikten enligt uppdrag 5. Gruppen kontrollerar därefter att alla 24 menyval fungerar och att Makefile bygger projektet. Ingen börjar ändra filändelser på sin egen branch innan den gemensamma basen är klar.
+| Person | Del 1 – Gemensamt | Del 2 – Eget arbete | Extra ansvar |
+| --- | --- | --- | --- |
+| **Amin** | **Leder omställningen med Shady** | Primtal och kalkylator, val 4, 6, 10, 12 | Första överlämningen med Shady |
+| **Shady** | **Leder omställningen med Amin** | Temperatur, val 1, 7 | Första överlämningen med Amin |
+| Joel | Deltar i omställningen och kontrollen | Geometri, val 2, 8 | Kontrollera mätloggen (13–18) efter sin merge |
+| Andreas | Deltar i omställningen och kontrollen | Multiplikation, val 3, 9 | Kontrollera rent bygge och val 1–12 |
+| Sheriff | Deltar i omställningen och kontrollen | FizzBuzz, val 5, 11 | Kontrollera sensorregistret (19–24), spara/läs fil och slutlig checklista |
 
-## 2. Del 1: Gemensam övergång från C till C++ (s. 2-7)
+**Arbetsordning och överlämning**
 
-**Amin och Shady samordnar och leder det första gemensamma momentet.** Sebastian anger att Del 1 ska göras tillsammans av hela gruppen, inte som separata individuella uppgifter. Alla fem deltar i genomgången och kontrollen. En person i taget gör de gemensamma ändringarna; vi undviker parallella ändringar av samma filer.
+1. Amin och Shady samordnar Del 1 med hela gruppen och ser till att den gemensamma C++-basen är klar på `main`.
+2. Amin och Shady gör sina egna uppgifter i Del 2 på varsin branch, testar och mergar en i taget. När båda är klara lämnar de över till Joel med aktuell commit och testresultat.
+3. Joel gör sin del och kontrollerar mätloggen. När han har mergat lämnar han över till Andreas.
+4. Andreas gör sin del, kontrollerar bygget och val 1–12, mergar och lämnar över till Sheriff.
+5. Sheriff gör sin del, kontrollerar sensorregistret och genomför slutkontrollen tillsammans med gruppen.
 
-| Steg | Vad gruppen gör | Kontroll |
-| --- | --- | --- |
-| 1 | Uppdatera `main` med `git switch main` och `git pull`. | Samma fungerande utgångspunkt efter uppdrag 5. |
-| 2 | Byt filändelse på alla 19 källfiler från `.c` till `.cpp` med `git mv`. | `verktyg.h` behåller sitt namn. Git-historiken finns kvar. |
-| 3 | Sök efter alla `malloc(` och `realloc(` och lägg till rätt explicita typkonverteringar enligt PDF:n. | Kontrolleras särskilt i mätloggen och sensorregistret. Behåll befintlig minneshantering. |
-| 4 | Förbered `main.cpp`: `<iostream>`, `<iomanip>`, två decimaler med `std::fixed` och `std::setprecision(2)`, samt `setvbuf(stdout, NULL, _IONBF, 0)`. Läs menyval och indata i case 13, 19, 22, 23 och 24 med `std::cin`; använd `std::setw` enligt PDF:n för namn och filnamn. | Befintliga kontroller och beteenden får inte försvinna. Case 1-12 görs om av respektive ägare i Del 2; slutversionen har ingen terminalinläsning med `scanf`. |
-| 5 | Uppdatera Makefile till `CXX = g++`, `CXXFLAGS = -Wall -Wextra -Wpedantic -std=c++20`, `.cpp`-källor och rätt objektregel. | `make clean` fungerar även för byggda binärer. |
-| 6 | Bygg och regressionstesta samtliga 24 menyval och avsluta med 0. | Inga fel eller kompilatorvarningar, samma funktionalitet som före omställningen. |
-| 7 | När gruppen har godkänt resultatet: en gemensam commit, push till `main` och meddela övriga att de kan hämta den gemensamma basen. | Alla börjar Del 2 från samma nya C++-version. |
+Alla ansvarar för sin egen kod, sina tester och sin merge. Den som har lämnat över behöver inte leda eller granska nästa persons arbete. Om en fråga uppstår hjälps vi åt. De extra kontrollerna fördelar arbetet jämnare eftersom Amin och Shady tar den första omställningen.
 
-### Filer som byter ändelse
+Fördelningen är vårt förslag. Sebastian kräver att hela gruppen gör Del 1 tillsammans. Amin och Shady leder arbetet, men Del 1 ska inte delas upp i fem individuella branches. Vi behåller samma modulägare som i uppdrag 1–2.
 
-`main.c`, `temperatur.c`, `geometri.c`, `multiplikation.c`, `primtal.c`, `fizzbuzz.c`, `kalkylator.c`, `matlogg_lagg_till.c`, `matlogg_ta_bort.c`, `matlogg_skriv.c`, `matlogg_statistik.c`, `matlogg_kopiera.c`, `matlogg_frigor.c`, `sensor_lagg_till.c`, `sensor_skriv.c`, `sensor_medelvarde.c`, `sensor_hitta.c`, `sensor_spara.c`, `sensor_lasa.c`.
+## Del 1 – Bygg om hela projektet till C++ (s. 2–7)
 
-Exempel: `git mv main.c main.cpp`. Följ hela listan i PDF:n (s. 3).
+**Ansvariga för samordningen: Amin och Shady. Alla fem deltar.** En gemensam ändring på `main`.
 
-### Viktigt om nuvarande kod
+- [ ] Hämta senaste `main` (`git switch main`, `git pull`). Kontrollera först `git status`.
+- [ ] Byt namn på alla 19 `.c`-filer till `.cpp` med `git mv`. Behåll `verktyg.h`.
+- [ ] Sök efter `malloc()` och `realloc()` i hela projektet och lägg till rätt explicita typkonverteringar. Behåll `free()` och befintlig minneshantering.
+- [ ] Lägg till `<iostream>` och `<iomanip>` i `main.cpp`. Ställ in två decimaler (`std::fixed`, `std::setprecision(2)`) och `setvbuf(stdout, NULL, _IONBF, 0)` enligt uppgiftsbladet.
+- [ ] Byt inläsningen av menyvalet och indata i case 13, 19, 22, 23 och 24 till `std::cin`. Begränsa namn/filnamn med `std::setw(50)`/`std::setw(100)`. Behåll befintliga felkontroller och anpassa inmatningsrensning till `std::cin`.
+- [ ] Ändra Makefile till `CXX = g++`, `CXXFLAGS = -Wall -Wextra -Wpedantic -std=c++20`, `.cpp` i käll- och objektreglerna.
+- [ ] Bygg från grunden, prova alla 24 val och kontrollera att inget har försvunnit. Del 2 gör klart inläsningen i val 1–12; testa igen när alla har mergat.
+- [ ] När hela gruppen har godkänt Del 1: gör en gemensam commit, pusha `main` och meddela gruppen.
 
-I den befintliga versionen av `main.c` finns redan felkontroller runt flera `scanf`-anrop och viss rensning av indata med `getchar`. När motsvarande inläsning skrivs om i C++ behöver den befintliga felhanteringen bevaras med lämplig hantering av `std::cin`, utan att läsa från terminalen med två olika metoder i slutversionen. Kopiera inte PDF-exemplen på ett sätt som tar bort befintliga kontroller.
-
-Fortsätt använda `printf` för utskrifter i case 13-24 och i mätlogg-/sensorfilerna enligt PDF:n. Behåll `fscanf` och `fprintf` för filinläsning/filskrivning. Inga nya funktioner, klasser, `std::vector` eller andra ändringar från senare uppdrag.
-
-Bygg från repots rot:
-
-```sh
+```bash
 make clean
 make
 ./verktygslada
 ```
 
-På Windows används kursmiljöns motsvarande Make-kommando om det behövs. Kör `./verktygslada.exe` om binären får den ändelsen.
+**Ingen börjar Del 2 förrän Del 1 finns på `main`.**
 
-## 3. Del 2: Individuella moduler (s. 7-13)
+De 19 filerna som byter ändelse är `main`, `temperatur`, `geometri`, `multiplikation`, `primtal`, `fizzbuzz`, `kalkylator`, `matlogg_lagg_till`, `matlogg_ta_bort`, `matlogg_skriv`, `matlogg_statistik`, `matlogg_kopiera`, `matlogg_frigor`, `sensor_lagg_till`, `sensor_skriv`, `sensor_medelvarde`, `sensor_hitta`, `sensor_spara` och `sensor_lasa`. Exempel: `git mv main.c main.cpp`.
 
-Vi behåller modulägandet från uppdrag 1-2, i enlighet med PDF:n. Sex moduler för fem medlemmar innebär att Amin har två moduler. Var och en arbetar på egen branch och gör egna commits. Ändra bara de egna case-blocken i `main.cpp` och den egna modulen; ändra `verktyg.h` enbart när den egna referensfunktionen kräver det.
+## Del 2 – Individuella uppgifter (s. 7–13)
 
-| Person | Branch (förslag) | Modul | Menyval | Krav |
-| --- | --- | --- | --- | --- |
-| Amin | `amin/uppdrag6` | `primtal.cpp` och `kalkylator.cpp` | 4, 10, 6, 12 | Skriv om in-/utmatningen i fyra case-block. Ändra `byt_plats` till referenser i header, implementation och anrop. `ar_primtal`, `raknar_primtal_i_array` och `berakna` behöver inte skrivas om. |
-| Shady | `shady/uppdrag6` | `temperatur.cpp` | 1, 7 | Skriv om in-/utmatningen i de två case-blocken. Temperaturfunktionerna är oförändrade. |
-| Joel | `joel/uppdrag6` | `geometri.cpp` | 2, 8 | Skriv om in-/utmatningen. Ändra `storst_rektangel` till referenser i header, implementation och anrop. |
-| Andreas | `andreas/uppdrag6` | `multiplikation.cpp` | 3, 9 | Skriv om in-/utmatningen i case-blocken och utskriften i `skriv_multiplikationstabell` till `std::cout`. |
-| Sheriff | `sheriff/uppdrag6` | `fizzbuzz.cpp` | 5, 11 | Skriv om in-/utmatningen och `skriv_fizzbuzz` till `std::cout`. Behåll `fizzbuzz_sammanfattning` med `sprintf`. |
+Alla byter sina egna case-block i `main.cpp` från `printf/scanf` till `std::cout/std::cin`. Skriv ut `std::`, använd inte `using namespace std;`. Behåll befintliga kontroller och funktionalitet.
 
-För alla: använd `std::cout` och `std::cin` med utskrivet `std::`; undvik `using namespace std;`. De två funktionerna med referenser ska ha överensstämmande deklaration, definition och anrop. Skriv inte om andras funktioner.
+### 1. Amin – Primtal och kalkylator (`amin/uppdrag6`)
 
-### Individuellt arbetsflöde
+- [ ] `main.cpp`: case **4, 10, 6, 12**. Använd C++-inmatning och utskrift.
+- [ ] `primtal.cpp`: behåll funktionerna `ar_primtal()` och `raknar_primtal_i_array()` oförändrade.
+- [ ] `kalkylator.cpp` och `verktyg.h`: ändra `byt_plats()` från två pekare till två referenser. Ändra anropet i case 12 så att det blir `byt_plats(a, b)`. Behåll `berakna()`.
+- [ ] Testa 7 och 8 som primtalstest, en tallista, `4 + 2` och byte av 3 och 7.
 
-1. Vänta tills Del 1 är färdig, uppdatera `main`, skapa egen branch.
-2. Gör ändringarna enligt fördelningen och PDF:n.
-3. Bygg, testa egna menyval och att övriga fortfarande fungerar.
-4. Committa endast relevanta filer under eget namn och pusha branchen.
-5. Meddela gruppen att delen är redo för merge. Ingen annan tar över din commit eller merge.
+### 2. Shady – Temperatur (`shady/uppdrag6`)
 
-```sh
+- [ ] `main.cpp`: case **1, 7**. Byt terminalens in-/utmatning till C++.
+- [ ] `temperatur.cpp`: behåll `celsius_till_fahrenheit()` och `konvertera_serie()`.
+- [ ] Testa 0, 100 och −40 Celsius samt en serie temperaturer.
+
+### 3. Joel – Geometri (`joel/uppdrag6`)
+
+- [ ] `main.cpp`: case **2, 8**. Byt terminalens in-/utmatning till C++.
+- [ ] `geometri.cpp` och `verktyg.h`: ändra utparametrarna i `storst_rektangel()` till referenser (`double &`, `int &`), anpassa funktionen och ta bort `&` vid anropet.
+- [ ] Testa 4 × 5 och en lista med flera rektanglar. Kontrollera största area och index.
+
+### 4. Andreas – Multiplikation (`andreas/uppdrag6`)
+
+- [ ] `main.cpp`: case **3, 9**. Byt terminalens in-/utmatning till C++.
+- [ ] `multiplikation.cpp`: lägg till `<iostream>` och byt utskriften i `skriv_multiplikationstabell()` till `std::cout`.
+- [ ] Testa en tabell och flera tabeller.
+
+### 5. Sheriff – FizzBuzz (`sheriff/uppdrag6`)
+
+- [ ] `main.cpp`: case **5, 11**. Byt terminalens in-/utmatning till C++.
+- [ ] `fizzbuzz.cpp`: lägg till `<iostream>` och byt utskrifterna i `skriv_fizzbuzz()` till `std::cout`. Behåll `fizzbuzz_sammanfattning()` med `sprintf()`.
+- [ ] Testa intervallet 1–15 och sammanfattningen.
+
+## Git – Så gör vi efter Del 1
+
+Var och en börjar från samma C++-bas på `main`, skapar sin egen branch, bygger, testar, committar sina egna ändringar och pushar.
+
+```bash
 git switch main
 git pull
 git switch -c <dittnamn>/uppdrag6
 ```
 
-## 4. Mergeordning
+Ändra bara dina case-block och din modul. Ändra `verktyg.h` endast för din referensfunktion om det behövs. Lägg till dina ändrade filer i commit, inte byggfiler.
 
-Förslag: **Amin > Shady > Joel > Andreas > Sheriff**. Vi kan byta ordning om gruppen kommer överens, men endast **en person åt gången** mergar. För varje efterföljande medlem: uppdatera `main`, merga nya `main` i den egna branchen, lös eventuella konflikter och testa. Merga sedan den egna branchen till `main`, bygg igen, testa igen, pusha och meddela nästa person. Behåll historiken och individuella commits.
+**Föreslagen mergeordning:** Amin → Shady → Joel → Andreas → Sheriff. Amin och Shady lämnar över tillsammans när båda är klara. Övriga tar sedan sitt eget ansvar i turordning.
 
-## 5. Slutkontroll enligt Sebastian (s. 14)
+1. Första personen hämtar senaste `main`, mergar sin branch, bygger, testar och pushar. Meddela nästa person.
+2. Nästa person hämtar senaste `main`, mergar den i sin egen branch, löser eventuella konflikter och testar. Merga sedan den egna branchen till `main`, bygg och testa igen, pusha och meddela nästa.
+3. Upprepa tills alla fem egna branches är mergade. Behåll individuella commits. Ingen pushar över någon annans arbete.
 
-- [ ] Samtliga 19 källfiler heter `.cpp`; `verktyg.h` är kvar.
-- [ ] Makefile bygger med `g++`, `-std=c++20`, `-Wall -Wextra -Wpedantic`.
-- [ ] `make clean && make` fungerar utan kompilatorvarningar eller fel.
-- [ ] Alla 24 menyval fungerar; 0 avslutar programmet korrekt.
-- [ ] Menyval 1-12 använder `std::cout/std::cin` och visar två decimaler där det behövs.
-- [ ] All användarinmatning i `main.cpp` sker via `std::cin`.
-- [ ] `storst_rektangel` och `byt_plats` tar referenser i både `verktyg.h` och respektive modul; rätt anrop.
-- [ ] Menyval 13-24, mätlogg och sensorregister fungerar fortfarande som tidigare; spara/läs fil kontrolleras.
-- [ ] Prova menyval 1, 13 och 19 efter varandra; utskrifterna kommer i rätt ordning och värdena stämmer.
-- [ ] `git log --oneline --graph --all` visar varje medlems individuella arbete från Del 2.
-- [ ] Alla har förstått och diskuterat reflektionsfrågorna.
+## Slutkontroll – Hela gruppen (s. 14)
 
-### Reflektionsfrågor (diskuteras gemensamt, inga färdiga svar här)
+- [ ] Alla 19 källfiler är `.cpp`, `verktyg.h` är kvar och Makefile använder C++20/g++.
+- [ ] `make clean && make` bygger utan fel eller varningar med alla lärarens flaggor.
+- [ ] Alla 24 menyval fungerar som tidigare; 0 avslutar. Val 1–12 använder `std::cout`/`std::cin` och decimaltal visas med två decimaler.
+- [ ] All terminalinläsning i `main.cpp` använder `std::cin`, inte `scanf` eller `getchar`.
+- [ ] `storst_rektangel()` och `byt_plats()` använder referenser i header, kod och anrop.
+- [ ] Val 13–24 behåller `printf` för utskrift; `fscanf`/`fprintf` behålls för filer. Testa mätlogg, sensorregister, spara/läs fil och val 1, 13, 19 i följd.
+- [ ] `git log --oneline --graph --all` visar alla fem medlemmars arbete och merges.
 
-1. Vad skiljer anropet till `byt_plats` med pekare från anropet med referenser, och vad skiljer sig inuti funktionen?
-2. När är referenser enklare eller svårare att läsa än pekare?
-3. Vad talar för en stor omställning på en gång jämfört med en stegvis övergång?
-4. Varför är det större risk med att blanda `scanf` och `std::cin` för inläsning än `printf` och `std::cout` för utskrift?
+### Reflektion tillsammans före inlämning
 
-## 6. Status i gruppen
+1. Vad skiljer anropet och implementationen av `byt_plats()` med pekare respektive referenser?
+2. Vad är lättare eller svårare att läsa med referenser?
+3. Vad talar för en stor omställning på en gång respektive en stegvis övergång?
+4. Varför är det större risk att blanda två metoder för inläsning än två för utskrift?
 
-| Moment | Status |
-| --- | --- |
-| Uppdrag 5: återstående temperaturkonflikt och sluttest | Väntar på gemensamt avslut |
-| Del 1: Amin och Shady samordnar hela gruppen | Inte påbörjad |
-| Del 2: individuella branches | Inte påbörjade |
-| Sluttest och reflektion | Inte påbörjade |
-
-Vi använder Discord för att bekräfta ansvar, meddela blockeringar och tala om när nästa person kan merga. Inga påståenden om färdiga tester förrän de faktiskt har körts. Uppdrag 7 påbörjas först när uppdrag 6 är klart i `main`.
+**Discord:** Den som blir klar meddelar nästa person direkt och skickar branch/commit samt testresultat. Ingen ska behöva jaga nästa person eller göra om någon annans tester. Om du fastnar eller väntar på något, säg till direkt. Uppdrag 7 börjar först när Uppdrag 6 är klart.
