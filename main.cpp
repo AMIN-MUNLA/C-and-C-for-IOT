@@ -1,5 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <iostream>
+#include <iomanip>
+#include <limits>
 #include "verktyg.h"
 
 static void skriv_meny(void) {
@@ -42,9 +45,12 @@ int main(void) {
     int sensorregister_antal = 0;
     (void)sensorregister_antal; // Used by the sensor menu options once they are added.
 
+    std::cout << std::fixed << std::setprecision(2);
+    setvbuf(stdout, NULL, _IONBF, 0);
+
     do {
         skriv_meny();
-        if (scanf("%d", &val) != 1) {
+        if (!(std::cin >> val)) {
             val = 0;
         }
 
@@ -241,11 +247,10 @@ int main(void) {
             case 13: {
                 double varde;
                 printf("Ange matvarde att lagga till: ");
-                if (scanf("%lf", &varde) != 1) {
+                if (!(std::cin >> varde)) {
                     // Clear the bad input so the next menu choice can be read.
-                    int tecken;
-                    while ((tecken = getchar()) != '\n' && tecken != EOF) {
-                    }
+                    std::cin.clear();
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                     printf("Ogiltigt matvarde.\n");
                     break;
                 }
@@ -302,17 +307,16 @@ int main(void) {
                 double varde;
 
                 printf("Namn pa sensorn (utan mellanslag): ");
-                if (scanf("%49s", namn) != 1) {
+                if (!(std::cin >> std::setw(50) >> namn)) {
                     printf("Ogiltigt namn.\n");
                     break;
                 }
 
                 printf("Matvarde: ");
-                if (scanf("%lf", &varde) != 1) {
+                if (!(std::cin >> varde)) {
                     // Clear the bad input so the next menu choice can be read.
-                    int tecken;
-                    while ((tecken = getchar()) != '\n' && tecken != EOF) {
-                    }
+                    std::cin.clear();
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                     printf("Ogiltigt matvarde.\n");
                     break;
                 }
@@ -341,7 +345,7 @@ int main(void) {
             case 22: {
                 char namn[50];
                 printf("Ange sensorns namn: ");
-                if (scanf("%49s", namn) != 1) {
+                if (!(std::cin >> std::setw(50) >> namn)) {
                     printf("Ogiltigt namn.\n");
                     break;
                 }
@@ -363,7 +367,7 @@ int main(void) {
 
                 // Read up to 99 characters to leave space for the null terminator.
                 // If the input fails, return to the menu without saving.
-                if (scanf("%99s", filnamn) != 1) {
+                if (!(std::cin >> std::setw(100) >> filnamn)) {
                     printf("Kunde inte lasa filnamnet.\n");
                     break;
                 }
@@ -378,7 +382,7 @@ int main(void) {
             case 24: {
                 char filnamn[100];
                 printf("Ange filnamn: ");
-                if (scanf("%99s", filnamn) != 1) {
+                if (!(std::cin >> std::setw(100) >> filnamn)) {
                     printf("Kunde inte lasa filnamnet.\n");
                     break;
                 }

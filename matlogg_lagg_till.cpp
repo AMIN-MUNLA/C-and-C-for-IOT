@@ -13,8 +13,8 @@ double *lagg_till_matning(double *logg, int *antal, double varde) {
     size_t nytt_antal = (size_t)*antal + 1;
     // Keep the old pointer if the allocation fails.
     double *ny_logg = logg == NULL
-                          ? malloc(sizeof *logg)
-                          : realloc(logg, nytt_antal * sizeof *logg);
+                          ? (double *)malloc(sizeof *logg)
+                          : (double *)realloc(logg, nytt_antal * sizeof *logg);
     if (ny_logg == NULL) {
         fprintf(stderr, "Kunde inte allokera minne for matloggen.\n");
         return logg;

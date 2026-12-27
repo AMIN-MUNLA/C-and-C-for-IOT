@@ -7,7 +7,7 @@ double *kopiera_matlogg(double *logg, int antal) {
     }
 
     // new malloc, not realloc, so the copy is separate from the original
-    double *kopia = malloc(antal * sizeof(double));
+    double *kopia = (double *)malloc(antal * sizeof(double));
     if (kopia == NULL) {
         return NULL;
     }
