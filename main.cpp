@@ -57,10 +57,18 @@ int main(void) {
         switch (val) {
             case 1: {
                 double celsius;
-                printf("Ange temperatur i Celsius: ");
-                scanf("%lf", &celsius);
-                printf("%.2f C = %.2f F\n",
-                       celsius, celsius_till_fahrenheit(celsius));
+
+                std::cout << "Ange temperatur i Celsius: ";
+
+                if (!(std::cin >> celsius)) {
+                    exit_status = 1;
+                    goto cleanup;
+                }
+
+                std::cout << celsius << " C = "
+                          << celsius_till_fahrenheit(celsius)
+                          << " F\n";
+
                 break;
             }
 
@@ -113,32 +121,37 @@ int main(void) {
                 double matningar[20];
                 int antal;
 
-                printf("Hur manga matningar vill du mata in (max 20)? ");
-                if (scanf("%d", &antal) != 1) {
+                std::cout << "Hur manga matningar vill du mata in (max 20)? ";
+
+                if (!(std::cin >> antal)) {
                     exit_status = 1;
                     goto cleanup;
                 }
 
                 // Check the count before using it as an array limit.
                 if (antal < 1 || antal > 20) {
-                    printf("Ange ett antal mellan 1 och 20.\n");
+                    std::cout << "Ange ett antal mellan 1 och 20.\n";
                     break;
                 }
 
                 for (int i = 0; i < antal; i++) {
-                    printf("Matning %d (Celsius): ", i + 1);
-                    if (scanf("%lf", &matningar[i]) != 1) {
+                    std::cout << "Matning " << i + 1 << " (Celsius): ";
+
+                    if (!(std::cin >> matningar[i])) {
                         exit_status = 1;
                         goto cleanup;
                     }
                 }
 
                 konvertera_serie(matningar, antal);
-                printf("I Fahrenheit: ");
+
+                std::cout << "I Fahrenheit: ";
+
                 for (int i = 0; i < antal; i++) {
-                    printf("%.2f ", matningar[i]);
+                    std::cout << matningar[i] << " ";
                 }
-                printf("\n");
+
+                std::cout << "\n";
                 break;
             }
 
