@@ -74,9 +74,15 @@ int main(void) {
 
             case 2: {
                 double bredd, hojd;
-                printf("Ange bredd och hojd: ");
-                scanf("%lf %lf", &bredd, &hojd);
-                printf("Arean ar %.2f\n", rektangelarea(bredd, hojd));
+
+                std::cout << "Ange bredd och hojd: ";
+
+                if (!(std::cin >> bredd >> hojd)) {
+                    exit_status = 1;
+                    goto cleanup;
+                }
+
+                std::cout << "Arean ar " << rektangelarea(bredd, hojd) << "\n";
                 break;
             }
 
@@ -165,19 +171,25 @@ int main(void) {
                 double storsta_area;
                 int index;
 
-                printf("Hur manga rektanglar vill du jamfora (max 20)? ");
-                scanf("%d", &antal);
+                std::cout << "Hur manga rektanglar vill du jamfora (max 20)? ";
 
-                for (int i = 0; i < antal; i++) {
-                    printf("Rektangel %d, bredd och hojd: ", i + 1);
-                    scanf("%lf %lf", &bredder[i], &hojder[i]);
+                if (!(std::cin >> antal) || antal < 1 || antal > 20) {
+                    exit_status = 1;
+                    goto cleanup;
                 }
 
-                storst_rektangel(bredder, hojder, antal,
-                                 &storsta_area, &index);
+                for (int i = 0; i < antal; i++) {
+                    std::cout << "Rektangel " << (i + 1) << ", bredd och hojd: ";
+                    if (!(std::cin >> bredder[i] >> hojder[i])) {
+                        exit_status = 1;
+                        goto cleanup;
+                    }
+                }
 
-                printf("Storst area ar %.2f, rektangel nummer %d\n",
-                       storsta_area, index + 1);
+                storst_rektangel(bredder, hojder, antal, storsta_area, index);
+
+                std::cout << "Storst area ar " << storsta_area 
+                << ", rektangel nummer " << (index + 1) << "\n";
                 break;
             }
 
