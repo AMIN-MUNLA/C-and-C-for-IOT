@@ -82,12 +82,14 @@ int main(void) {
 
             case 4: {
                 int tal;
-                printf("Ange ett heltal: ");
-                scanf("%d", &tal);
+                std::cout << "Ange ett heltal: ";
+                if (!(std::cin >> tal)) {
+                    goto cleanup;
+                }
                 if (ar_primtal(tal)) {
-                    printf("%d ar ett primtal.\n", tal);
+                    std::cout << tal << " ar ett primtal.\n";
                 } else {
-                    printf("%d ar inte ett primtal.\n", tal);
+                    std::cout << tal << " ar inte ett primtal.\n";
                 }
                 break;
             }
@@ -103,9 +105,11 @@ int main(void) {
             case 6: {
                 double a, b;
                 char operatortecken;
-                printf("Ange uttryck, t.ex. \"4 + 2\": ");
-                scanf("%lf %c %lf", &a, &operatortecken, &b);
-                printf("Resultat: %.2f\n", berakna(a, b, operatortecken));
+                std::cout << "Ange uttryck, t.ex. \"4 + 2\": ";
+                if (!(std::cin >> a >> operatortecken >> b)) {
+                    goto cleanup;
+                }
+                std::cout << "Resultat: " << berakna(a, b, operatortecken) << "\n";
                 break;
             }
 
@@ -195,25 +199,25 @@ int main(void) {
                 int tal[20];
                 int antal;
 
-                printf("Hur manga tal vill du kontrollera (max 20)? ");
-                if (scanf("%d", &antal) != 1) {
+                std::cout << "Hur manga tal vill du kontrollera (max 20)? ";
+                if (!(std::cin >> antal)) {
                     goto cleanup;
                 }
 
                 if (antal < 0 || antal > 20) {
-                    printf("Ange ett antal mellan 0 och 20.\n");
+                    std::cout << "Ange ett antal mellan 0 och 20.\n";
                     break;
                 }
 
                 for (int i = 0; i < antal; i++) {
-                    printf("Tal %d: ", i + 1);
-                    if (scanf("%d", &tal[i]) != 1) {
+                    std::cout << "Tal " << (i + 1) << ": ";
+                    if (!(std::cin >> tal[i])) {
                         goto cleanup;
                     }
                 }
 
-                printf("Antal primtal: %d\n",
-                       raknar_primtal_i_array(tal, antal));
+                std::cout << "Antal primtal: "
+                          << raknar_primtal_i_array(tal, antal) << "\n";
                 break;
             }
 
@@ -232,15 +236,15 @@ int main(void) {
             case 12: {
                 double a, b;
 
-                printf("Ange tva tal, t.ex. \"3 7\": ");
-                if (scanf("%lf %lf", &a, &b) != 2) {
+                std::cout << "Ange tva tal, t.ex. \"3 7\": ";
+                if (!(std::cin >> a >> b)) {
                     exit_status = 1;
                     goto cleanup;
                 }
 
-                printf("Fore: a = %.2f, b = %.2f\n", a, b);
-                byt_plats(&a, &b);
-                printf("Efter: a = %.2f, b = %.2f\n", a, b);
+                std::cout << "Fore: a = " << a << ", b = " << b << "\n";
+                byt_plats(a, b);
+                std::cout << "Efter: a = " << a << ", b = " << b << "\n";
                 break;
             }
 
