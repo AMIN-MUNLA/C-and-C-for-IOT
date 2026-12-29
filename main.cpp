@@ -6,6 +6,25 @@
 #include "verktyg.h"
 #include "sensorobjekt_klass.h"
 
+static bool las_sensorindex(int &index) {
+    std::cout << "Vilken sensor (0-2)? ";
+
+    if (!(std::cin >> index)) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Felaktig inmatning. Ange 0, 1 eller 2.\n";
+        return false;
+    }
+
+    if (index < 0 || index > 2) {
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Ogiltigt sensorindex. Ange 0, 1 eller 2.\n";
+        return false;
+    }
+
+    return true;
+}
+
 static void skriv_meny(void) {
     printf("\n=== Gruppens verktygslada ===\n");
     printf("1. Temperaturkonvertering (Celsius -> Fahrenheit)\n");
@@ -461,11 +480,18 @@ int main(void) {
                 int index;
                 double nyttVarde;
 
-                std::cout << "Vilken sensor (0-2)? ";
-                std::cin >> index;
+                if (!las_sensorindex(index)) {
+                    break;
+                }
 
                 std::cout << "Nytt varde: ";
-                std::cin >> nyttVarde;
+
+                if (!(std::cin >> nyttVarde)) {
+                    std::cin.clear();
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    std::cout << "Felaktigt varde.\n";
+                    break;
+                }
 
                 sensorer[index].uppdateraVarde(nyttVarde);
                 sensorer[index].skrivUt();
@@ -475,8 +501,9 @@ int main(void) {
             case 27: {
                 int index;
 
-                std::cout << "Vilken sensor (0-2)? ";
-                std::cin >> index;
+                if (!las_sensorindex(index)) {
+                    break;
+                }
 
                 sensorer[index].nollstallRakning();
                 sensorer[index].skrivUt();
@@ -487,11 +514,23 @@ int main(void) {
                 int index;
                 double min, max;
 
-                std::cout << "Vilken sensor (0-2)? ";
-                std::cin >> index;
+                if (!las_sensorindex(index)) {
+                    break;
+                }
 
                 std::cout << "Undre och ovre grans: ";
-                std::cin >> min >> max;
+
+                if (!(std::cin >> min >> max)) {
+                    std::cin.clear();
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    std::cout << "Felaktig grans.\n";
+                    break;
+                }
+
+                if (min > max) {
+                    std::cout << "Den undre gransen kan inte vara storre an den ovre.\n";
+                    break;
+                }
 
                 if (sensorer[index].arInomGrans(min, max)) {
                     std::cout << "Ja, senaste vardet ligger inom gransen.\n";
@@ -505,11 +544,18 @@ int main(void) {
                 int index;
                 char nyttNamn[50];
 
-                std::cout << "Vilken sensor (0-2)? ";
-                std::cin >> index;
+                if (!las_sensorindex(index)) {
+                    break;
+                }
 
                 std::cout << "Nytt namn (utan mellanslag): ";
-                std::cin >> std::setw(50) >> nyttNamn;
+
+                if (!(std::cin >> std::setw(50) >> nyttNamn)) {
+                    std::cin.clear();
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    std::cout << "Felaktigt namn.\n";
+                    break;
+                }
 
                 sensorer[index].bytNamn(nyttNamn);
                 sensorer[index].skrivUt();
@@ -519,8 +565,35 @@ int main(void) {
             case 30: {
                 int index1, index2;
 
-                std::cout << "Jamfor sensor (0-2) och sensor (0-2): ";
-                std::cin >> index1 >> index2;
+                std::cout << "Forsta sensorn (0-2): ";
+
+                if (!(std::cin >> index1)) {
+                    std::cin.clear();
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    std::cout << "Felaktig inmatning.\n";
+                    break;
+                }
+
+                if (index1 < 0 || index1 > 2) {
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    std::cout << "Ogiltigt sensorindex. Ange 0, 1 eller 2.\n";
+                    break;
+                }
+
+                std::cout << "Andra sensorn (0-2): ";
+
+                if (!(std::cin >> index2)) {
+                    std::cin.clear();
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    std::cout << "Felaktig inmatning.\n";
+                    break;
+                }
+
+                if (index2 < 0 || index2 > 2) {
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    std::cout << "Ogiltigt sensorindex. Ange 0, 1 eller 2.\n";
+                    break;
+                }
 
                 if (sensorer[index1].harHogreVarde(sensorer[index2])) {
                     std::cout << "Sensor " << index1
